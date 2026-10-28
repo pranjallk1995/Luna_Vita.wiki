@@ -11,7 +11,7 @@
 
 Luna Vita combines a responsive Streamlit interface, one FastMCP service for conversational tools and UI-facing HTTP routes, and persistence in Luna Sentia's shared PostgreSQL. It is designed to run beside [Luna Visia](https://github.com/pranjallk1995/Luna_Visia) on the shared private Docker network created by [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) while keeping its service names, host ports, and database separate.
 
-> **Requires Luna Sentia, running and healthy:** Luna Vita keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](Getting-Started#start). Food-image matching also needs Luna Visia running on the same network.
+> **Requires Luna Sentia, running and healthy:** Luna Vita keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](https://github.com/pranjallk1995/Luna_Vita/wiki/Getting-Started#start). Food-image matching also needs Luna Visia running on the same network.
 
 <p align="center">
   <img src="https://github.com/pranjallk1995/Luna_Vita/raw/main/docs/assets/luna-vita-dashboard.png" alt="Luna Vita daily nutrition dashboard" width="1200">
@@ -109,8 +109,8 @@ All user-facing energy values are labeled in kcal.
 
 ## In this wiki
 
-- [Getting Started](https://github.com/pranjallk1995/Luna_Vita/blob/main/Getting-Started)
-- [Architecture](https://github.com/pranjallk1995/Luna_Vita/blob/main/Architecture)
-- [MCP tools](https://github.com/pranjallk1995/Luna_Vita/blob/main/MCP-Tools)
-- [Operations](https://github.com/pranjallk1995/Luna_Vita/blob/main/Operations)
-- [Development](https://github.com/pranjallk1995/Luna_Vita/blob/main/Development)
+- [Getting Started](https://github.com/pranjallk1995/Luna_Vita/wiki/Getting-Started)
+- [Architecture](https://github.com/pranjallk1995/Luna_Vita/wiki/Architecture)
+- [MCP tools](https://github.com/pranjallk1995/Luna_Vita/wiki/MCP-Tools)
+- [Operations](https://github.com/pranjallk1995/Luna_Vita/wiki/Operations)
+- [Development](https://github.com/pranjallk1995/Luna_Vita/wiki/Development)

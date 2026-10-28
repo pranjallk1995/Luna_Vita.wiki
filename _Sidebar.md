@@ -1,10 +1,10 @@
-**[Luna Vita](Home)**
+**[Luna Vita](https://github.com/pranjallk1995/Luna_Vita/wiki)**
 
-- [Getting Started](Getting-Started)
-- [Architecture](Architecture)
-- [MCP tools](MCP-Tools)
-- [Operations](Operations)
-- [Development](Development)
+- [Getting Started](https://github.com/pranjallk1995/Luna_Vita/wiki/Getting-Started)
+- [Architecture](https://github.com/pranjallk1995/Luna_Vita/wiki/Architecture)
+- [MCP tools](https://github.com/pranjallk1995/Luna_Vita/wiki/MCP-Tools)
+- [Operations](https://github.com/pranjallk1995/Luna_Vita/wiki/Operations)
+- [Development](https://github.com/pranjallk1995/Luna_Vita/wiki/Development)
 
 **Luna apps**
 
