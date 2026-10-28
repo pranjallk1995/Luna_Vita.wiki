@@ -1,0 +1,92 @@
+## Start
+
+Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until it is healthy. Sentia runs
+the PostgreSQL server that holds Vita's `lunavita` database, serves the models,
+and creates the shared `luna_sentia_network` every Luna app joins. Vita has no
+database of its own: started before Sentia is healthy, it cannot reach its
+data and keeps restarting until it can.
+
+```sh
+cd ../Luna_Sentia
+docker compose up -d --wait postgres ollama adminer
+docker compose run --rm postgres-init   # creates the lunavita role and database
+docker compose ps                       # postgres and ollama must show (healthy)
+```
+
+See [Is Sentia healthy?](https://github.com/pranjallk1995/Luna_Sentia#is-sentia-healthy) if they do not.
+
+To start Sentia and every Luna app together, with or without Compose Watch, use
+`../luna.sh start [--watch]`; see the
+[Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
+
+Create a private `.env`:
+
+```dotenv
+# Must equal LUNAVITA_DB_PASSWORD in Luna_Sentia/.env
+POSTGRES_PASSWORD=replace-with-a-private-database-password
+LUNAVISIA_API_URL=http://luna-visia-mcp:8000
+LUNAVITA_PLACEHOLDER_IMAGE_ID=b7adf6ae-30b3-4750-8381-5dc6ab393de6
+LUNAVITA_ALLOWED_EMAILS=you@example.com
+```
+
+Separate multiple emails with commas. Keep `LUNAVISIA_API_URL` on the shared
+Docker network. `MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18001`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).Replace the placeholder image ID only when Vita should use a
+different existing Visia image as its fallback.
+
+### Sign-in
+
+Vita signs people in through Luna Sentia's single sign-on: one Google sign-in at
+Sentia opens every Luna app, and **Sign out** in any app signs out of all of them.
+Vita needs no Google client of its own. Set in `.env`:
+
+- `LUNA_SSO_URL`: Sentia's public sign-on address (`SENTIA_AUTH_PUBLIC_URL` in
+  Sentia's `.env`), for example `https://auth.lunaapps.fyi`.
+- `LUNA_SSO_INTERNAL_URL`: `http://luna-sentia-auth:8000`, where Vita checks
+  sessions over `luna_sentia_network`.
+- `LUNAVITA_ALLOWED_EMAILS`: the accounts allowed into Vita, checked
+  after Sentia confirms who is signed in.
+
+Sentia's auth service must be healthy before Vita can sign anyone in; see
+[Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on) for its setup.
+
+Then start Luna Vita:
+
+```powershell
+docker compose up --build
+```
+
+Open:
+
+- UI: <http://127.0.0.1:18502>
+- Service health: <http://127.0.0.1:18001/health>
+- MCP endpoint: <http://127.0.0.1:18001/mcp>
+- Favicon and icons: <http://127.0.0.1:18001/favicon.ico> and `/icons/icon-{48,96,192,512}.png`; the 48 and 96 px icons are also embedded in the MCP `initialize` server info so connector clients such as Claude can show them.
+
+The example keeps these development defaults:
+
+| Setting | Default |
+| --- | --- |
+| Database | `lunavita` |
+| Username | `lunavita` |
+| Password | `lunavita-dev` |
+| Database host inside Docker | `luna-sentia-db` |
+
+The Google-account allowlist has no default and must be set in `.env` before
+Compose starts the UI.
+
+Docker is not started automatically by repository setup or validation.
+
+## Codex MCP configuration (optional)
+
+Add the following to the Codex `config.toml` in `.codex` directory in root:
+
+```toml
+[mcp_servers.lunavita]
+url = "http://127.0.0.1:18001/mcp"
+enabled = true
+required = false
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+```
+
+A task that was already open before a new tool was added may need to be reloaded or reopened for tool discovery.
