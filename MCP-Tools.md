@@ -6,7 +6,7 @@
 - `log_consumed_food` — store food described conversationally after the active model infers missing nutrition and finds its image in Luna Visia, falling back to the placeholder image.
 - `get_food_log` — list food entries, optionally over an inclusive date range.
 - `update_food` — replace an existing food entry.
-- `set_food_image` — set, replace, or clear an optional food image.
+- `set_food_image` — set or replace a food image with a Luna Visia image, or the food placeholder when none fits.
 - `remove_food` — delete a food entry, optionally guarded by its expected date.
 
 ### Measurements and summaries
