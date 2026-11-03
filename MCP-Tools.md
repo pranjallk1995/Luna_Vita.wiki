@@ -26,7 +26,6 @@
 - `remove_health_measurement` — delete an entire measurement entry by its database ID.
 - `get_daily_nutrition_summary` — return daily totals in kcal and grams.
 - `get_current_log_pdf` — generate and return today's complete log as a PDF.
-
 - `get_body_composition` — get weight and body fat % for every weigh-in in a date range, estimating body fat when it was not recorded, plus the target.
 - `set_body_fat_target` — set the body fat % target shown on the monthly body chart.
 - `get_running_averages` — get running averages of daily macros, weight, and body fat % over several window lengths, 7, 14, and 30 days by default.
