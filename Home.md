@@ -9,7 +9,7 @@
 
 ## Track, Analyze, and Manage your Nutrition, Calories, Macros, and Fitness Goals using LLMs
 
-Luna Vita combines a responsive Streamlit interface, one FastMCP service for conversational tools and UI-facing HTTP routes, and persistence in Luna Sentia's shared PostgreSQL. It is designed to run beside [Luna Visia](https://github.com/pranjallk1995/Luna_Visia) on the shared private Docker network created by [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) while keeping its service names, host ports, and database separate.
+Luna Vita combines a responsive React interface, one FastMCP service for conversational tools and UI-facing HTTP routes, and persistence in Luna Sentia's shared PostgreSQL. It is designed to run beside [Luna Visia](https://github.com/pranjallk1995/Luna_Visia) on the shared private Docker network created by [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) while keeping its service names, host ports, and database separate.
 
 > **Requires Luna Sentia, running and healthy:** Luna Vita keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](https://github.com/pranjallk1995/Luna_Vita/wiki/Getting-Started#start). Food-image matching also needs Luna Visia running on the same network.
 
@@ -17,10 +17,10 @@ Luna Vita combines a responsive Streamlit interface, one FastMCP service for con
   <img src="https://github.com/pranjallk1995/Luna_Vita/raw/main/docs/assets/luna-vita-dashboard.png" alt="Luna Vita daily nutrition dashboard" width="1200">
 </p>
 
-[Luna Visia](https://github.com/pranjallk1995/Luna_Visia) provides the private image-vault workflow, while Luna Vita records food, nutrition, consumed time, and the matching food images. Their separate services share the private `luna_sentia_network`, allowing both applications to remain independently managed while participating in the same conversational workflow as shown.
+[Luna Visia](https://github.com/pranjallk1995/Luna_Visia) provides the private image-vault workflow, while Luna Vita records food, nutrition, consumed time, and the matching food images. Their separate services share the private `luna_sentia_network`, allowing both applications to remain independently managed while participating in the same conversational workflow.
 
 <p align="center">
-  <img src="https://github.com/pranjallk1995/Luna_Vita/raw/main/docs/assets/luna-vita-luna-visia.png" alt="Luna Visia food-image workflow working alongside the Luna Vita nutrition dashboard" width="1200">
+  <img src="https://github.com/pranjallk1995/Luna_Vita/raw/main/docs/assets/luna-vita-monthly.png" alt="Luna Vita monthly tracking page with daily averages, a per-day chart, and a workout calendar" width="1200">
 </p>
 
 The active ChatGPT/Codex model (or the LLM of your choice) performs nutrition estimation before calling Luna Vita. For example:
@@ -28,6 +28,14 @@ The active ChatGPT/Codex model (or the LLM of your choice) performs nutrition es
 > I had 4 parathas of 40 g each right now.
 
 The model should infer the complete-quantity values for kcal, protein, carbohydrates, fat, natural sugar, and added sugar, then call `log_consumed_food`. Food name and quantity are always mandatory. The model searches Luna Visia for a representative image and passes its public image-ID URL (`.../api/public/images/<image-id>`). Luna Vita checks the URL against Visia's catalog before saving and stores the canonical URL Visia publishes, so filename URLs, data URIs, unknown or hidden images, and invented URLs are rejected. When the model finds no suitable image and omits the URL, the entry shows the Luna Vita food placeholder, an image stored in Visia itself (set with `LUNAVITA_PLACEHOLDER_IMAGE_ID`). If Luna Visia is unreachable the entry is refused rather than saved without an image. Photos uploaded through the Luna Vita UI remain optional and are not affected.
+
+### Generated food images
+
+A food can have its own image, shown on every entry of that food, past and future, under any of its spellings and aliases. Ask for one in chat:
+
+> Generate and update the image for schezuan rice.
+
+A model that can generate images (for example ChatGPT) creates a photo of the dish and passes it to `update_food_image` in one call. Luna Vita sends the image to Luna Visia, which stores, captions, and tags it (`food`, `luna vita`, the food's name), then links Visia's stable public URL to the food and updates its existing entries. If Visia cannot store the image, nothing in Vita changes. Visia returns the image it already has when it gets the same bytes again, so a retried call never makes a duplicate. A model that cannot generate images passes a Visia `public_url` instead. Entries logged with the placeholder include an `image_hint` that asks the model to generate one. Renames and aliases carry the image to the new name. Storing images needs `LUNAVISIA_COMPANION_TOKEN`, set to the same value here and in Luna Visia; without it, only existing Visia images can be linked.
 
 Inference happens in the active AI conversation. Luna Vita stores the supplied structured values and does not require a separate API key for this workflow.
 
@@ -42,6 +50,7 @@ Inference happens in the active AI conversation. Luna Vita stores the supplied s
 - Food name and quantity are required.
 - Optional consumed time; historical or free-form time labels remain supported.
 - Optional image upload from the device. Images are resized before being stored with the entry.
+- Click a food photo to zoom it.
 - Row deletion through the final **Delete** column.
 - Save and daily PDF actions on one row.
 - Daily, Weekly, and Monthly navigation; Daily and Monthly are implemented and Weekly is a placeholder.
@@ -88,6 +97,12 @@ Morning and night weigh-ins support:
 - Water ratio in percent
 
 Weight and Morning/Night are required. Measured time is optional and controlled by a toggle. The daily viewer shows the latest morning and night values side by side. Separate controls delete all morning or all night measurements for the selected date.
+
+### Workouts
+
+- Mark each day done or skipped, and pick what it trained: legs, back, chest, shoulders, biceps, triceps, forearms, core, cardio, or full body.
+- Log each exercise with its type, sets, reps, weight, duration, and notes.
+- Monthly tracking shows every recorded day on a workout calendar.
 
 ### Responsive interface
 

@@ -6,8 +6,17 @@
 - `log_consumed_food` — store food described conversationally after the active model infers missing nutrition and finds its image in Luna Visia, falling back to the placeholder image.
 - `get_food_log` — list food entries, optionally over an inclusive date range.
 - `update_food` — replace an existing food entry.
-- `set_food_image` — set or replace a food image with a Luna Visia image, or the food placeholder when none fits.
+- `set_food_image` — set or replace one entry's image with a Luna Visia image, or the food placeholder when none fits.
+- `update_food_image` — store a generated or attached image in Luna Visia and show it on every entry of that food, now and later.
 - `remove_food` — delete a food entry, optionally guarded by its expected date.
+
+### Food names and aliases
+
+- `list_food_names` — list the canonical food names in use, most logged first, with their entry counts and aliases.
+- `resolve_food_name` — show the canonical name a food would be saved under, without changing anything.
+- `suggest_duplicate_foods` — suggest foods that look like duplicates of each other.
+- `set_food_alias` — make another name for a food resolve to its canonical name.
+- `remove_food_alias` — stop an alias resolving to another food.
 
 ### Measurements and summaries
 
@@ -17,6 +26,25 @@
 - `remove_health_measurement` — delete an entire measurement entry by its database ID.
 - `get_daily_nutrition_summary` — return daily totals in kcal and grams.
 - `get_current_log_pdf` — generate and return today's complete log as a PDF.
+
+- `get_body_composition` — get weight and body fat % for every weigh-in in a date range, estimating body fat when it was not recorded, plus the target.
+- `set_body_fat_target` — set the body fat % target shown on the monthly body chart.
+- `get_running_averages` — get running averages of daily macros, weight, and body fat % over several window lengths, 7, 14, and 30 days by default.
+- `get_running_average_series` — get the trailing running average for every day in a date range.
+
+### Workouts
+
+Workout types are `legs`, `back`, `chest`, `shoulders`, `biceps`, `triceps`, `forearms`, `core`, `cardio`, and `full_body`.
+
+- `record_workout` — record whether a day's workout was done or skipped, with what it trained and optional notes.
+- `record_workouts` — record several days at once; all save together or none do.
+- `get_workouts` — list workout records in a date range.
+- `get_workout_summary` — return done, skipped, and unrecorded counts, done rate, streaks, and days per workout type.
+- `remove_workout` — remove a day's workout record, keeping its logged exercises.
+- `add_workout_exercises` — log up to 50 exercises at once; each marks its day done and adds its type to the day.
+- `get_workout_exercises` — list logged exercises in a date range.
+- `update_workout_exercise` — replace one logged exercise by its id.
+- `remove_workout_exercise` — delete one logged exercise by its id.
 
 ### Monthly analysis
 

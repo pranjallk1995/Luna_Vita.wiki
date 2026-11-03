@@ -4,7 +4,7 @@
 
 ![Luna ecosystem architecture](https://github.com/pranjallk1995/Luna_Vita/raw/main/docs/assets/luna-ecosystem.svg)
 
-Every Luna app is a Streamlit UI plus a FastMCP service on Luna Sentia's
+Every Luna app is a React UI plus a FastMCP service on Luna Sentia's
 `luna_sentia_network`: its data lives in Sentia's PostgreSQL, people sign in
 through Sentia's `auth`, and model calls go to Sentia's Ollama. Orange lines are
 Visia image URLs that other apps use: food images for Vita, room images for
@@ -16,7 +16,7 @@ beats of the track Vibia plays, which Lumia's lights follow.
 
 | Component | Technology | Purpose |
 | --- | --- | --- |
-| UI | Streamlit | Daily tracker, entry dialogs, editable food log, charts, and PDF download |
+| UI | React + TypeScript (Vite), served by a Starlette gateway | Daily tracker, entry dialogs, editable food log, charts, and PDF download |
 | HTTP and MCP | FastMCP custom routes + tools | UI endpoints and conversational tools on one server |
 | Database | PostgreSQL 17 in Luna Sentia (`luna-sentia-db`) | Food, health measurements, recommendations, and daily context |
 | Network | `luna_sentia_network` (external) | Shared private network created by Luna Sentia and joined by every Luna app |
@@ -41,6 +41,14 @@ Stores one metric per row with its value, unit, timestamp, Morning/Night label, 
 ### `daily_recommendations`
 
 Stores the current kcal and macro recommendations plus height, sex, date of birth, weight, goal, and notes.
+
+### `workouts`
+
+Stores one record per day: whether the workout was done, optional notes, and the types trained.
+
+### `workout_exercises`
+
+Stores each logged exercise with its date, name, optional type, sets, reps, weight in kg, duration in minutes, and notes.
 
 ### `food_verdicts`
 
