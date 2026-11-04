@@ -65,3 +65,15 @@ Stores date-specific goals, reported totals, activity notes, supplement notes, d
 Nutrition fields reject negative values, food names and quantities cannot be blank, and timestamps are stored with time-zone support.
 
 The idempotent schema in `mcp/app/data/database.py` is applied whenever the Luna Vita service starts. It creates a new database structure when needed and applies safe additive upgrades to existing databases.
+
+## Users and separate storage
+
+Each person signs in with Google and has their own space in Luna Vita: the schema `u_<id>` in the `lunavita` database. It is created the first time they use the app. The owner adds, disables, and deletes people at Luna Sentia's `/admin`, and can hide this app from everyone else there; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia#users-and-separate-storage).
+
+### Connecting an MCP client
+
+Add `https://<your vita MCP host>/mcp` to your client, such as Claude or ChatGPT, as a custom connector using OAuth. The client signs you in with Google and shows an approval page; check the return address, then allow it. Its tools then act only on your data. A request without a valid token gets 401.
+
+Food photos are stored in the person's own Luna Visia gallery. The food placeholder image is one shared image in the owner's gallery.
+
+In the code, `mcp/app/core/tenancy.py` holds who the current request or job acts for, `mcp/app/data/tenants.py` creates and removes each person's schema, and `mcp/app/transport/luna_mcp.py` checks connector tokens and the private token on `/api/` routes. Code that does not say who it acts for raises `NoUserError` rather than reading anyone's data.
