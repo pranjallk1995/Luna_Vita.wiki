@@ -3,7 +3,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Luna Sentia required](https://img.shields.io/badge/Luna_Sentia-required-6C5CE7?logo=docker&logoColor=white)
 ![PostgreSQL in Luna Sentia](https://img.shields.io/badge/PostgreSQL-in_Luna_Sentia-4169E1?logo=postgresql&logoColor=white)
-![Status: usable](https://img.shields.io/badge/Status-usable-2EA043)
+![Status: v1.1](https://img.shields.io/badge/Status-v1.1-2EA043)
 
 > **Work in progress:** Luna Vita is a local-first and desktop-first nutrition and body-measurement tracker under active development.
 
@@ -103,6 +103,14 @@ Weight and Morning/Night are required. Measured time is optional and controlled 
 - Mark each day done or skipped, and pick what it trained: legs, back, chest, shoulders, biceps, triceps, forearms, core, cardio, or full body.
 - Log each exercise with its type, sets, reps, weight, duration, and notes.
 - Monthly tracking shows every recorded day on a workout calendar.
+
+### Bulk corrections
+
+Assistants can correct many records at once across a range of dates: food entries by food and meal, body measurements by metric, workout days by done or skipped, and logged exercises by name and type.
+
+- Only the values given change, and only records inside the range.
+- Values that describe one thing, such as calories, a weight, or an exercise's reps, need a food, metric, or exercise name.
+- Overwritten values can't be recovered, so each tool has a `dry_run` preview, and assistants are told to confirm with you first.
 
 ### Responsive interface
 

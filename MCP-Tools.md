@@ -10,6 +10,7 @@
 - `log_consumed_food` — store food described conversationally after the active model infers missing nutrition and finds its image in Luna Visia, falling back to the placeholder image.
 - `get_food_log` — list food entries, optionally over an inclusive date range.
 - `update_food` — replace an existing food entry.
+- `update_food_entries` — set the same values on every matching food entry in a date range, by food and meal, with a `dry_run` preview. Quantity and nutrition need a food name.
 - `set_food_image` — set or replace one entry's image with a Luna Visia image, or the food placeholder when none fits.
 - `update_food_image` — store a generated or attached image in Luna Visia and show it on every entry of that food, now and later.
 - `remove_food` — delete a food entry, optionally guarded by its expected date.
@@ -27,6 +28,7 @@
 - `record_health_measurement` — store weight, BMI, BMR, water ratio, or another measurement.
 - `get_health_measurements` — list recent measurements, optionally filtered by metric.
 - `update_health_measurement` — replace an entire measurement entry by its database ID.
+- `update_health_measurements` — set the same values on every measurement in a date range, optionally of one metric, with a `dry_run` preview. Value and unit need a metric.
 - `remove_health_measurement` — delete an entire measurement entry by its database ID.
 - `get_daily_nutrition_summary` — return daily totals in kcal and grams.
 - `get_current_log_pdf` — generate and return today's complete log as a PDF.
@@ -43,10 +45,12 @@ Workout types are `legs`, `back`, `chest`, `shoulders`, `biceps`, `triceps`, `fo
 - `record_workouts` — record several days at once; all save together or none do.
 - `get_workouts` — list workout records in a date range.
 - `get_workout_summary` — return done, skipped, and unrecorded counts, done rate, streaks, and days per workout type.
+- `update_workouts` — set the same values on every workout day already recorded in a date range, with a `dry_run` preview. Marking days skipped clears their types.
 - `remove_workout` — remove a day's workout record, keeping its logged exercises.
 - `add_workout_exercises` — log up to 50 exercises at once; each marks its day done and adds its type to the day.
 - `get_workout_exercises` — list logged exercises in a date range.
 - `update_workout_exercise` — replace one logged exercise by its id.
+- `update_workout_exercises` — set the same values on every logged exercise in a date range, by name and type, with a `dry_run` preview. Sets, reps, weight, and duration need an exercise name. A new type marks each day done and joins its types.
 - `remove_workout_exercise` — delete one logged exercise by its id.
 
 ### Monthly analysis
