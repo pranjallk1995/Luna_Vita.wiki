@@ -3,7 +3,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Luna Sentia required](https://img.shields.io/badge/Luna_Sentia-required-6C5CE7?logo=docker&logoColor=white)
 ![PostgreSQL in Luna Sentia](https://img.shields.io/badge/PostgreSQL-in_Luna_Sentia-4169E1?logo=postgresql&logoColor=white)
-![Status: v1.1](https://img.shields.io/badge/Status-v1.1-2EA043)
+![Status: v1.4](https://img.shields.io/badge/Status-v1.4-2EA043)
 
 > **Work in progress:** Luna Vita is a local-first and desktop-first nutrition and body-measurement tracker under active development.
 
@@ -35,7 +35,9 @@ A food can have its own image, shown on every entry of that food, past and futur
 
 > Generate and update the image for schezuan rice.
 
-A model that can generate images (for example ChatGPT) creates a photo of the dish and passes it to `update_food_image` in one call. Luna Vita sends the image to Luna Visia, which stores, captions, and tags it (`food`, `luna vita`, the food's name), then links Visia's stable public URL to the food and updates its existing entries. If Visia cannot store the image, nothing in Vita changes. Visia returns the image it already has when it gets the same bytes again, so a retried call never makes a duplicate. A model that cannot generate images passes a Visia `public_url` instead. Entries logged with the placeholder include an `image_hint` that asks the model to generate one. Renames and aliases carry the image to the new name. Storing images needs `LUNAVISIA_COMPANION_TOKEN`, set to the same value here and in Luna Visia; without it, only existing Visia images can be linked.
+A model that can generate images (for example ChatGPT) creates a photo of the dish and passes it to `update_food_image` in one call. Luna Vita sends the image to Luna Visia, which stores, captions, and tags it (`food`, `luna vita`, the food's name), then links Visia's stable public URL to the food and updates its existing entries. If Visia cannot store the image, nothing in Vita changes. Visia returns the image it already has when it gets the same bytes again, so a retried call never makes a duplicate. A model that cannot generate images passes a Visia `public_url` instead. Every Visia image Vita uses, the placeholder included, is tagged `luna vita` and `food` in Visia, and Luna Vibia's cover art (tagged `luna vibia` or `cover art`, with a song title written on it) is refused. Entries logged with the placeholder include an `image_hint` that asks the model to generate one. Renames and aliases carry the image to the new name. Storing images needs `LUNAVISIA_COMPANION_TOKEN`, set to the same value here and in Luna Visia; without it, only existing Visia images can be linked.
+
+A food with no image in Luna Visia gets one when it is logged, as Luna Vibia does for covers. Vita's MCP server tells connecting clients to log the food first, since generating an image can end the model's turn. When the result carries an `image_hint`, the model tells you the food is logged, then generates an appetizing, realistic photo of the dish: plated, no text, landscape with a 3:2 aspect ratio (4.5 x 3, e.g. 1536x1024). It passes the photo to `update_food_image`, which stores it in Visia and shows it on every entry of that food. If the turn ends first, the model finishes it on your next message without logging the food again. `log_consumed_foods` logs a whole meal or day in one call and lists the foods that need an image once each, so the model makes one image per food. `update_food_images` can store several generated images at once.
 
 Inference happens in the active AI conversation. Luna Vita stores the supplied structured values and does not require a separate API key for this workflow.
 

@@ -8,11 +8,14 @@
 
 - `record_food` — store a completed food entry with a Visia-verified image URL, or the placeholder image when none is given.
 - `log_consumed_food` — store food described conversationally after the active model infers missing nutrition and finds its image in Luna Visia, falling back to the placeholder image.
+- `log_consumed_foods` — log up to 50 foods from one message, each saved on its own under `saved` or `failed`, with the foods that still need an image listed once under `foods_needing_images`.
 - `get_food_log` — list food entries, optionally over an inclusive date range.
 - `update_food` — replace an existing food entry.
 - `update_food_entries` — set the same values on every matching food entry in a date range, by food and meal, with a `dry_run` preview. Quantity and nutrition need a food name.
 - `set_food_image` — set or replace one entry's image with a Luna Visia image, or the food placeholder when none fits.
 - `update_food_image` — store a generated or attached image in Luna Visia and show it on every entry of that food, now and later.
+- `update_food_images` — give up to 50 foods their image at once, as Visia `public_url`s or generated images (data URLs or HTTPS links), each entry reported under `updated` or `failed`.
+- `search_food_images` — find foods by name or alias, by whether they have their own image, or by the Visia image they use.
 - `remove_food` — delete a food entry, optionally guarded by its expected date.
 
 ### Food names and aliases
