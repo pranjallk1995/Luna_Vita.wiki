@@ -73,8 +73,9 @@ Pure logic lives in `domain/` and is unit tested directly, backend access and ca
 - `ui/web/src/body.ts` - tracked body metrics, Morning/Night tables, measurement payloads, and weight and body fat series.
 - `ui/web/src/workouts.ts` - workout types, the calendar, and exercise rows.
 - `ui/web/src/clock.ts` - Asia/Kolkata dates and timestamps.
+- `ui/web/src/health.ts` - health report results: printed values and ranges, panels, filtering, and change since the last report.
 - `ui/web/src/api.ts` - the backend routes and hooks, and fitting a chosen food photo in the browser.
-- `ui/web/src/components/` - the summary, food log, workout, measurements, and Monthly sections.
+- `ui/web/src/components/` - the summary, food log, workout, measurements, Monthly, and Health Reports sections.
 - `ui/web/src/domain.test.ts` - unit tests for ordering, validation, macro math, measurement tables, and payloads.
 - `ui/requirements.txt` - Python dependencies used by the gateway.
 - `ui/Dockerfile` - builds the UI container image.
@@ -94,6 +95,8 @@ Dependencies point one way: transports (`mcp_tools.py`, `http_routes.py`) call s
 - `mcp/app/data/database.py` - connection-pool management and idempotent schema creation and upgrades.
 - `mcp/app/services/analysis.py` - pure period analysis: food-name grouping, macro-quality rules, verdict overrides, and the JSON shared by the UI route and MCP tool.
 - `mcp/app/integrations/visia.py` - `VisiaImageCatalog`, which verifies assistant-supplied food images against Luna Visia's catalog.
+- `mcp/app/integrations/lexia.py` - `LexiaHealthReports`, which reads the person's `health_report` documents and their PDFs from Luna Lexia.
+- `mcp/app/services/health_reports.py` - `HealthReportService`: each result's status against its printed range, and each test's values across reports.
 - `mcp/app/services/body_composition.py` - weight and body fat % series, estimating body fat when it was not recorded.
 - `mcp/app/services/reports.py` - pure ReportLab rendering of a collected `DailyReport` into the daily PDF.
 - `mcp/app/transport/report_tools.py` - MCP embedded-resource wrapper for the current daily PDF.

@@ -67,9 +67,14 @@ LUNAVISIA_API_URL=http://luna-visia-mcp:8000
 LUNAVITA_PLACEHOLDER_IMAGE_ID=858eafb0-73ad-4717-8095-8cef43c62d3c
 LUNAVITA_ALLOWED_EMAILS=*
 LUNAVITA_API_TOKEN=replace-with-a-random-value-of-at-least-32-characters
+# Health reports: the same value as LUNALEXIA_API_TOKEN in Luna_Lexia/.env, and Lexia's UI address.
+LUNALEXIA_API_TOKEN=the-same-value-as-in-Luna_Lexia
+LUNALEXIA_UI_URL=https://lexia.example.com
 ```
 
 `LUNAVITA_API_TOKEN` is a shared secret between the UI and the MCP server. Generate your own with `openssl rand -hex 32`.
+`LUNALEXIA_API_TOKEN` is Lexia's own private token, which lets Vita read each person's health reports from Lexia; without it (or with a
+different value than Lexia's) the Health Reports tab says it cannot reach Lexia. `LUNALEXIA_API_URL` defaults to `http://luna-lexia-mcp:8000`.
 
 `*` allows everyone with a Luna account; otherwise separate accounts with commas. Keep `LUNAVISIA_API_URL` on the shared
 Docker network. `MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18006`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).Replace the placeholder image ID only when Vita should use a

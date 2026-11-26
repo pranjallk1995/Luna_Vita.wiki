@@ -56,6 +56,11 @@ Workout types are `legs`, `back`, `chest`, `shoulders`, `biceps`, `triceps`, `fo
 - `update_workout_exercises` — set the same values on every logged exercise in a date range, by name and type, with a `dry_run` preview. Sets, reps, weight, and duration need an exercise name. A new type marks each day done and joins its types.
 - `remove_workout_exercise` — delete one logged exercise by its id.
 
+### Health reports
+
+- `get_health_reports` - the user's lab reports from Luna Lexia, newest first (3 by default, up to 20): lab, dates, package, review flags, and results with their unit, printed range, status (low, high, abnormal, normal, or unknown), and earlier values. `test_name` (e.g. "ldl", "hba1c") keeps matching tests; `only_out_of_range` keeps low, high, and abnormal results.
+- `get_lab_test_trend` - one test's dated values across every report, oldest first, with its latest reference range.
+
 ### Monthly analysis
 
 - `get_food_analysis` - return the Monthly Tracking data: counts, macro totals, verdicts, top contributors, and prefer/avoid lists. Without dates it returns exactly what the tab shows; with dates it analyses that range or month without changing the tab.

@@ -31,6 +31,8 @@ The model should infer the complete-quantity values for kcal, protein, carbohydr
 
 ### Generated food images
 
+On the page, a food still showing the placeholder (or no photo) has a **+** on its photo: choose a picture and Vita stores it in Luna Visia, captioned and tagged like a generated one, and shows it on every entry of that food. Storing waits while Visia captions it, up to a minute or so.
+
 A food can have its own image, shown on every entry of that food, past and future, under any of its spellings and aliases. Ask for one in chat:
 
 > Generate and update the image for schezuan rice.
@@ -105,6 +107,24 @@ Weight and Morning/Night are required. Measured time is optional and controlled 
 - Mark each day done or skipped, and pick what it trained: legs, back, chest, shoulders, biceps, triceps, forearms, core, cardio, or full body.
 - Log each exercise with its type, sets, reps, weight, duration, and notes.
 - Monthly tracking shows every recorded day on a workout calendar.
+
+### Health reports
+
+The **Health Reports** tab shows your lab reports (blood tests, full-body check-ups) from
+[Luna Lexia](https://github.com/pranjallk1995/Luna_Lexia). Upload a report's PDF to Lexia,
+which reads it into its `health_report` schema; it appears here at once:
+
+- Each report's lab, collection date, package, and how many results are in range, low, high, or abnormal.
+- Its results by panel (blood count, lipids, liver, kidney, thyroid, vitamins, hormones, urine), out-of-range ones first, each against the range its report prints, with how it moved since the last report and a small trend line.
+- Select a test for its trend across every report, with the reference band; **View PDF** opens the report itself.
+- A report Lexia marked for review shows Lexia's reasons, so you can check those values against the PDF.
+
+Nothing is copied into Vita's database: the backend reads Lexia over `luna_sentia_network`
+with Lexia's private `LUNALEXIA_API_TOKEN`, naming the signed-in person, so each person sees
+only their own reports. The PDF passes through Vita's backend and gateway, so the browser
+never needs Lexia's address. Without the token, or with Lexia stopped, the tab says so and the
+rest of Vita works as before. Status compares a result with its printed interval; it is not a
+diagnosis.
 
 ### Bulk corrections
 
