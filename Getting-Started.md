@@ -13,7 +13,7 @@ git clone https://github.com/pranjallk1995/Luna_Vita.git
 Vita. Once both are up, it deletes the images their new ones replaced. Open
 <http://localhost:18506> and sign in as Sentia's owner with one click. Clone and name Luna Visia too if Vita should store its food images there. To run your
 local code instead, use `./Luna_Sentia/luna.sh start --build vita`. Before giving Vita a
-public address, set your own secrets as described in [Start](#start). Every option of
+public address, set your own secrets as described in [Start](https://github.com/pranjallk1995/Luna_Vita/wiki/Getting-Started#start). Every option of
 `luna.sh` is in [Start everything](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
 
 <p align="center">
@@ -52,13 +52,9 @@ To start Sentia and every Luna app together, with or without Compose Watch, use
 `../luna.sh start [--watch]`; see the
 [Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
 
-> **On one machine, no `.env` is needed.** Every password and token has a localhost default
-> (`lunavita-dev`, `lunavita-dev-token-for-localhost-only`), and with no allowlist only Sentia's
-> owner may sign in. Clone this repository beside `Luna_Sentia` and run `./Luna_Sentia/luna.sh start`.
-> Set your own values, as below, before reaching Vita through a tunnel: `luna.sh` refuses a
-> public address that still uses a default.
+A fresh clone needs no `.env`: `luna.sh start` runs Vita with localhost defaults, where only Luna Sentia's owner may use it and the UI-to-backend token is `lunavita-dev-token-for-localhost-only`. Set your own values before giving it a public (https) address; `luna.sh start` refuses a public app that still uses the default token.
 
-For a tunnel, create a private `.env`:
+To change them, create a private `.env`:
 
 ```dotenv
 # Must equal LUNAVITA_DB_PASSWORD in Luna_Sentia/.env
@@ -90,8 +86,8 @@ Vita needs no Google client of its own. Set in `.env`:
   Sentia's `.env`), for example `https://auth.lunaapps.fyi`.
 - `LUNA_SSO_INTERNAL_URL`: `http://luna-sentia-auth:8000`, where Vita checks
   sessions over `luna_sentia_network`.
-- `LUNAVITA_ALLOWED_EMAILS`: who may use Vita among the people with a Luna account: `*`
-  for everyone, or a comma-separated list. Checked after Sentia confirms who is signed in.
+- `LUNAVITA_ALLOWED_EMAILS`: who may use Vita among the people with a Luna account: blank
+  (the default) for Sentia's owner only, `*` for everyone, or a comma-separated list. The owner always may. Checked after Sentia confirms who is signed in.
 
 Sentia's auth service must be healthy before Vita can sign anyone in; see
 [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on) for its setup.
@@ -118,7 +114,8 @@ The example keeps these development defaults:
 | Password | `lunavita-dev` |
 | Database host inside Docker | `luna-sentia-db` |
 
-The API token and Google-account allowlist default to localhost-only values (a dev token, and Sentia's owner alone); set your own before going public.
+The API token and Google-account allowlist have no defaults and must be set in `.env` before
+Compose starts the UI.
 
 Docker is not started automatically by repository setup or validation.
 
@@ -136,3 +133,4 @@ tool_timeout_sec = 60
 ```
 
 A task that was already open before a new tool was added may need to be reloaded or reopened for tool discovery.
+

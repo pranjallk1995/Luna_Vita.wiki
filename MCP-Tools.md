@@ -42,19 +42,27 @@
 
 ### Workouts
 
-Workout types are `legs`, `back`, `chest`, `shoulders`, `biceps`, `triceps`, `forearms`, `core`, `cardio`, and `full_body`.
-
+- `update_workouts` — set the same values on every workout day already recorded in a date range, with a `dry_run` preview. Marking days skipped clears their types.
+- `update_workout_exercises` — set the same values on every logged exercise in a date range, by name and type, with a `dry_run` preview. Sets, reps, weight, and duration need an exercise name.
 - `record_workout` — record whether a day's workout was done or skipped, with what it trained and optional notes.
 - `record_workouts` — record several days at once; all save together or none do.
 - `get_workouts` — list workout records in a date range.
 - `get_workout_summary` — return done, skipped, and unrecorded counts, done rate, streaks, and days per workout type.
-- `update_workouts` — set the same values on every workout day already recorded in a date range, with a `dry_run` preview. Marking days skipped clears their types.
 - `remove_workout` — remove a day's workout record, keeping its logged exercises.
 - `add_workout_exercises` — log up to 50 exercises at once; each marks its day done and adds its type to the day.
 - `get_workout_exercises` — list logged exercises in a date range.
 - `update_workout_exercise` — replace one logged exercise by its id.
-- `update_workout_exercises` — set the same values on every logged exercise in a date range, by name and type, with a `dry_run` preview. Sets, reps, weight, and duration need an exercise name. A new type marks each day done and joins its types.
 - `remove_workout_exercise` — delete one logged exercise by its id.
+
+Workout types are `legs`, `back`, `chest`, `shoulders`, `biceps`, `triceps`, `forearms`, `core`, `cardio`, and `full_body`.
+
+### Water
+
+- `log_water` — log a drink in ml (a glass is about 250 ml), today by default, with an optional day, time, and note; returns the day's total, goal, and what is left.
+- `get_water_intake` — one day's drinks, total, goal, and what is left.
+- `get_water_history` — each day's total between two dates (30 days by default), with days logged, days the goal was reached, and the average.
+- `set_water_goal` — the daily goal in ml (500 to 10000; 3000 until set).
+- `delete_water_entry` — delete one drink by its id.
 
 ### Health reports
 
@@ -81,3 +89,4 @@ Workout types are `legs`, `back`, `chest`, `shoulders`, `biceps`, `triceps`, `fo
 - `update_body_profile` — update height, date of birth, sex, or weight while preserving other profile fields.
 
 Age is calculated dynamically from the stored date of birth, so it changes automatically on the birthday.
+

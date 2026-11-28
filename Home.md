@@ -11,7 +11,7 @@
 
 Luna Vita combines a responsive React interface, one FastMCP service for conversational tools and UI-facing HTTP routes, and persistence in Luna Sentia's shared PostgreSQL. It is designed to run beside [Luna Visia](https://github.com/pranjallk1995/Luna_Visia) on the shared private Docker network created by [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) while keeping its service names, host ports, and database separate.
 
-> **Requires Luna Sentia, running and healthy:** Luna Vita keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](https://github.com/pranjallk1995/Luna_Vita/wiki/Getting-Started#start). Food-image matching also needs Luna Visia running on the same network.
+> **Requires Luna Sentia, running and healthy:** Luna Vita keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](https://github.com/pranjallk1995/Luna_Vita/wiki/Getting-Started#start). Food-image matching also needs Luna Visia running on the same network, and the Health Reports tab needs [Luna Lexia](https://github.com/pranjallk1995/Luna_Lexia).
 
 <p align="center">
   <img src="https://github.com/pranjallk1995/Luna_Vita/raw/main/docs/assets/luna-vita-dashboard.png" alt="Luna Vita daily nutrition dashboard" width="1200">
@@ -64,8 +64,8 @@ Inference happens in the active AI conversation. Luna Vita stores the supplied s
 
 The Monthly tab analyses the calendar month containing the selected date, however many days have been logged so far. The assistant can instead save a custom date range with `set_monthly_range`; the tab then shows that range (marked "range set through the assistant") until `reset_monthly_range` is called.
 
-- **Overview** - entries, distinct foods, days logged, and daily-average nutrient cards against your targets. Averages use logged days only, so unlogged or future days don't dilute them. Below each card, a per-day column chart in the card's color shows that nutrient for every day of the range against its target line; hover a column for the exact value, and unlogged days stay empty.
-- **What you had** - how many times each food was logged and on how many days, with its monthly totals and verdict. Spelling variants such as "Paratha" and "parathas" are grouped.
+- **Overview** - entries, distinct foods, days logged, and daily-average nutrient cards against your targets. Averages use logged days only, so unlogged or future days don't dilute them. Below each card, a per-day column chart in the card's color shows that nutrient for every day of the range against its target line; hover or tap a column for the exact value, and unlogged days stay empty.
+- **What you had** - a photo collage of every food in the month, with the foods you had most often shown biggest. Each tile shows how many times you had it and a thumbs up or down for its verdict. Tap a tile to see the photo large, with how many days you had it and its totals for the month. Spelling variants such as "Paratha" and "parathas" are grouped.
 - **Top contributors** - the three foods that supplied the most calories, protein, carbs, fat, and added sugar, as a share of the month's total.
 - **Food choices** - foods to prefer and to avoid, rated on macros unless you set a rating through the assistant (shown as "Your rating"). Shares are of each food's logged calories (4 kcal/g protein and carbs, 9 kcal/g fat); foods under 50 kcal per serving, such as supplements, are not rated.
   - *Prefer*: at least 20% of calories from protein, at most 40% from carbs, and under 5% from added sugar. Ranked by macro score.
@@ -108,6 +108,17 @@ Weight and Morning/Night are required. Measured time is optional and controlled 
 - Log each exercise with its type, sets, reps, weight, duration, and notes.
 - Monthly tracking shows every recorded day on a workout calendar.
 
+### Water
+
+The daily view's Water card tracks what you drink against a daily goal (3 L until you set your own):
+
+- One tap adds 250, 500, or 750 ml; any other amount up to 5 L goes in the box below them.
+- A bar fills toward the goal and turns green once it is reached; the line above it says how much is left.
+- Each drink is listed with its time and can be deleted, with Undo. Drinks added to a past day keep that day, without a time.
+- Select "left" (or "Goal reached") to change the goal, between 500 ml and 10 L.
+
+An assistant logs water the same way: "I just had a bottle of water" becomes `log_water`, which answers with the day's total and what is left.
+
 ### Health reports
 
 The **Health Reports** tab shows your lab reports (blood tests, full-body check-ups) from
@@ -146,9 +157,10 @@ Assistants can correct many records at once across a range of dates: food entrie
 
 - Luna Visia-inspired dark, monochrome styling and Luna Vita branding.
 - The mobile logo and title remain on one line.
-- Daily/Weekly/Monthly navigation becomes icon-only on mobile.
+- Daily/Monthly/Health Reports navigation becomes icon-only on mobile.
 - Morning and Night deletion controls use compact one-line mobile buttons.
 - Dialogs are centered and inputs are arranged responsively.
+- Daily/Weekly/Monthly navigation becomes icon-only on mobile.
 
 ### Daily PDF
 

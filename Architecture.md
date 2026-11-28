@@ -191,6 +191,10 @@ Stores the consumed date and timestamp, optional display-time label, food/supple
 
 Stores one metric per row with its value, unit, timestamp, Morning/Night label, and optional notes. Grouped body-measurement submissions therefore remain independently queryable.
 
+### `water_entries` and `water_goal`
+
+`water_entries` stores one row per drink: its amount in ml, its local day, when it was drunk if known, and an optional note. `water_goal` holds the single daily goal in ml.
+
 ### `daily_recommendations`
 
 Stores the current kcal and macro recommendations plus height, sex, date of birth, weight, goal, and notes.
@@ -230,3 +234,4 @@ Add `https://<your vita MCP host>/mcp` to your client, such as Claude or ChatGPT
 Food photos are stored in the person's own Luna Visia gallery. The food placeholder image is one shared image in the owner's gallery.
 
 In the code, `mcp/app/core/tenancy.py` holds who the current request or job acts for, `mcp/app/data/tenants.py` creates and removes each person's schema, and `mcp/app/transport/luna_mcp.py` checks connector tokens and the private token on `/api/` routes. Code that does not say who it acts for raises `NoUserError` rather than reading anyone's data.
+
