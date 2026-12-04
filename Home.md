@@ -31,6 +31,8 @@ The model should infer the complete-quantity values for kcal, protein, carbohydr
 
 ### Generated food images
 
+**Draw it:** a food's image tile offers **Upload a photo** or **Draw it**. Luna Sentia's image model draws it on this machine's GPU, in one to four minutes, in the background; the picture is stored in Luna Visia like a generated one and shown on every entry of that food. In chat, `draw_food_image` does the same for an assistant that cannot generate images. It needs [Luna Sentia 2.3.0](https://github.com/pranjallk1995/Luna_Sentia/releases/tag/v2.3.0) or later; `SENTIA_IMAGEGEN_URL` blank turns it off.
+
 On the page, a food still showing the placeholder (or no photo) has a **+** on its photo: choose a picture and Vita stores it in Luna Visia, captioned and tagged like a generated one, and shows it on every entry of that food. Storing waits while Visia captions it, up to a minute or so.
 
 A food can have its own image, shown on every entry of that food, past and future, under any of its spellings and aliases. Ask for one in chat:

@@ -15,6 +15,7 @@
 - `set_food_image` — set or replace one entry's image with a Luna Visia image, or the food placeholder when none fits.
 - `update_food_image` — store a generated or attached image in Luna Visia and show it on every entry of that food, now and later.
 - `update_food_images` — give up to 50 foods their image at once, as Visia `public_url`s or generated images (data URLs or HTTPS links), each entry reported under `updated` or `failed`.
+- `draw_food_image` — have Luna Sentia's image model draw a food's image on this machine, with optional `details`; it is stored and shown like `update_food_image`. `get_food_image_drawing` says how it is going.
 - `search_food_images` — find foods by name or alias, by whether they have their own image, or by the Visia image they use.
 - `remove_food` — delete a food entry, optionally guarded by its expected date.
 
