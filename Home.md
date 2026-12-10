@@ -54,6 +54,7 @@ Inference happens in the active AI conversation. Luna Vita stores the supplied s
 - Editable food table backed by PostgreSQL.
 - Time and image columns remain pinned during horizontal scrolling.
 - Food name and quantity are required.
+- **Sort** the log by time (the default), calories, protein, protein per 100 g, carbs, fat, or name; the total stays at the bottom. Protein per 100 g uses the grams the quantity gives ("300 g", "4 × 25 g each (100 g total)", "4 parathas (~50 g each)"); a quantity without a weight ("1 bowl") shows *no weight* and sorts last.
 - Optional consumed time; historical or free-form time labels remain supported.
 - Optional image upload from the device. Images are resized before being stored with the entry.
 - Click a food photo to zoom it.
@@ -67,7 +68,7 @@ Inference happens in the active AI conversation. Luna Vita stores the supplied s
 The Monthly tab analyses the calendar month containing the selected date, however many days have been logged so far. The assistant can instead save a custom date range with `set_monthly_range`; the tab then shows that range (marked "range set through the assistant") until `reset_monthly_range` is called.
 
 - **Overview** - entries, distinct foods, days logged, and daily-average nutrient cards against your targets. Averages use logged days only, so unlogged or future days don't dilute them. Below each card, a per-day column chart in the card's color shows that nutrient for every day of the range against its target line; hover or tap a column for the exact value, and unlogged days stay empty.
-- **What you had** - a photo collage of every food in the month, with the foods you had most often shown biggest. Each tile shows how many times you had it and a thumbs up or down for its verdict. Tap a tile to see the photo large, with how many days you had it and its totals for the month. Spelling variants such as "Paratha" and "parathas" are grouped.
+- **What you had** - a photo collage of every food in the month, with the foods you had most often shown biggest. Each tile shows how many times you had it and a thumbs up or down for its verdict. Tap a tile to see the photo large, with how many days you had it and its totals for the month. Spelling variants such as "Paratha" and "parathas" are grouped. **Sort** the collage by times had (the default), days had, calories, protein, protein per 100 g, or name; tiles keep their size, and each tile's badge shows the value it is sorted by.
 - **Top contributors** - the three foods that supplied the most calories, protein, carbs, fat, and added sugar, as a share of the month's total.
 - **Food choices** - foods to prefer and to avoid, rated on macros unless you set a rating through the assistant (shown as "Your rating"). Shares are of each food's logged calories (4 kcal/g protein and carbs, 9 kcal/g fat); foods under 50 kcal per serving, such as supplements, are not rated.
   - *Prefer*: at least 20% of calories from protein, at most 40% from carbs, and under 5% from added sugar. Ranked by macro score.
@@ -137,6 +138,7 @@ which reads it into its `health_report` schema; it appears here at once:
 - **Find a test** searches every panel. Each panel folds away, and **Collapse all** folds them all.
 - **Trend over** sets the trends' period: the last 3, 5, or 10 reports, all of them, or a **Date range** of collection dates.
 - Select a test for its trend over that period, with the reference band, and what the test measures, once Luna Lexia has explained it. Hovering the test's name shows the same explanation.
+- Point at any trend line, in the table or the large trend, for the nearest value with its date and unit; on a phone, tap it.
 - **View PDF** opens the report itself, drawn on the page so it opens on phones too.
 - A report Lexia marked for review shows Lexia's reasons, so you can check those values against the PDF.
 
